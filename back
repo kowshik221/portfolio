@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-light: #ffffff;
+      --text-light: #131120;
+      --bg-dark: #131120;
+      --text-dark: #ffffff;
+      --primary: #c711e0;
+      --secondary: #8316b9;
+      --card-bg-light: #f7f7f7;
+      --card-bg-dark: #1f1f2e;
+    }
+
+    body {
+      background-image: url('dg.jpg'); 
+      background-size: cover;
+      background-repeat: no-repeat;
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-light);
+      color: var(--text-light);
+      transition: background-color 0.3s, color 0.3s;
+      scroll-padding-top: 80px;
+    }
+
+    body.dark-mode {
+      background-color: var(--bg-dark);
+      color: var(--text-dark);
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      transition: background-color 0.3s ease;
+    }
+
+    body.dark-mode .navbar {
+      background-color: rgba(19, 17, 32, 0.8);
+    }
+
+    .logo {
+      font-weight: 600;
+      font-size: 1.5em;
+      color: var(--primary);
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .nav-links li a {
+      text-decoration: none;
+      color: inherit;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links li a:hover {
+      color: var(--primary);
+    }
+
+    .toggle-btn {
+      padding: 8px 16px;
+      border: none;
+      background-color: var(--primary);
+      color: #fff;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      animation: fadeIn 1s ease-in;
+    }
+
+    .hero img {
+      width: 300px;
+      border-radius: 30px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .hero h1 {
+      font-size: 2.5em;
+      font-weight: 600;
+    }
+
+    .about {
+      margin-top: 50px;
+      padding: 30px;
+      background-color: var(--card-bg-light);
+      border-radius: 12px;
+      animation: fadeInUp 1s ease forwards;
+    }
+
+    body.dark-mode .about {
+      background-color: var(--card-bg-dark);
+    }
+
+    .about h2 {
+      color: var(--primary);
+    }
+
+    .about p {
+      font-size: 1.1em;
+      line-height: 1.6;
+    }
+
+    .services {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .service-card {
+      padding: 20px;
+      background-color: var(--card-bg-light);
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, background-color 0.3s;
+    }
+
+    body.dark-mode .service-card {
+      background-color: var(--card-bg-dark);
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      text-align: center;
+      animation: fadeInUp 1s ease forwards;
+      margin: 10px;
+    }
+
+    footer {
+      margin-top: 60px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .socials a {
+      margin: 0 10px;
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(-20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes fadeInUp {
+      from {opacity: 0; transform: translateY(40px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes float {
+      0%, 100% {transform: translateY(0);}
+      50% {transform: translateY(-10px);}
+    }
+  </style>
+</head>
+<body>  
+  <header class="navbar">
+    <h2 class="logo">Kowshik Nivas</h2>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#resume">Resume</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><button class="toggle-btn" onclick="toggleMode()">Toggle Mode</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container">
+    <section id="home" class="hero">
+      <div>
+        <h1>Hey, I'm  <span style="color: var(--primary);">Kowshik Nivas</span> </h1>
+        <p>I enjoy exploring new skills and taking on creative challenges.</p>
+      </div>
+      <img src="ip.png" alt="" />
+    </section>
+
+    <section id="resume" class="about">
+      <h2>About Me</h2>
+      <p>
+        Hi, I'm someone who enjoys learning, improving my skills, and working on interesting projects. I'm a good team player and also comfortable working alone.
+        I always try to stay organized, meet deadlines, and give my best in everything I do.
+      </p>
+      <p>
+        I'm excited to grow in my career, take on new challenges, and be part of something meaningful. I'm open to learning from others and always ready to try new things.
+      </p>
+    </section>
+
+    <section id="contact" class="services">
+      <div class="service-card">
+        <h3>Teamwork</h3>
+        <p>Work well with others and believe in cooperation and support.</p>
+      </div>
+      <div class="service-card">
+        <h3>Self-Learning</h3>
+        <p>Always eager to explore new ideas and improve skills independently.</p>
+      </div>
+      <div class="service-card">
+        <h3>Time Management</h3>
+        <p>Handle tasks efficiently and meet deadlines on time.</p>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="stat">
+        <h2>3+</h2>
+        <p>Academic Projects</p>
+      </div>
+      <div class="stat">
+        <h2>100%</h2>
+        <p>Effort in Learning</p>
+      </div>
+      <div class="stat">
+        <h2>10+</h2>
+        <p>Skills Explored</p>
+      </div>
+      <div class="stat">
+        <h2>∞</h2>
+        <p>Curiosity</p>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p>© 2025 Kowshik Nivas — All Rights Reserved</p>
+    <div class="socials">
+      <a href="#">LinkedIn</a>
+      <a href="#">GitHub</a>
+      <a href="#">Twitter</a>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMode() {
+      document.body.classList.toggle("dark-mode");
+    }
+  </script>
+</body>
+</html>

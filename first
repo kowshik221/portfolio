@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-light: #ffffff;
+      --text-light: #131120;
+      --bg-dark: #131120;
+      --text-dark: #ffffff;
+      --primary: #c711e0;
+      --secondary: #8316b9;
+      --card-bg-light: #f7f7f7;
+      --card-bg-dark: #1f1f2e;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-light);
+      overflow-x: hidden;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    body.dark-mode {
+      background-color: var(--bg-dark);
+      color: var(--text-dark);
+    }
+
+    #particles-js {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background: linear-gradient(to right, #f5e3ff, #e8d4fa);
+    }
+
+    body.dark-mode #particles-js {
+      background: linear-gradient(to right, #1e1e30, #2a2a45);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+    }
+
+    .toggle-btn {
+      padding: 10px 20px;
+      border: none;
+      background-color: var(--primary);
+      color: #fff;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      animation: fadeIn 1s ease-in;
+    }
+
+    .hero img {
+      width: 300px;
+      border-radius: 30px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .hero h1 {
+      font-size: 2.5em;
+      font-weight: 600;
+    }
+
+    .about {
+      margin-top: 50px;
+      padding: 30px;
+      background-color: var(--card-bg-light);
+      border-radius: 12px;
+      animation: fadeInUp 1s ease forwards;
+    }
+
+    body.dark-mode .about {
+      background-color: var(--card-bg-dark);
+    }
+
+    .about h2 {
+      color: var(--primary);
+    }
+
+    .about p {
+      font-size: 1.1em;
+      line-height: 1.6;
+    }
+
+    .services {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .service-card {
+      padding: 20px;
+      background-color: var(--card-bg-light);
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, background-color 0.3s;
+    }
+
+    body.dark-mode .service-card {
+      background-color: var(--card-bg-dark);
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      text-align: center;
+      animation: fadeInUp 1s ease forwards;
+      margin: 10px;
+    }
+
+    footer {
+      margin-top: 60px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .socials a {
+      margin: 0 10px;
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(-20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes fadeInUp {
+      from {opacity: 0; transform: translateY(40px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes float {
+      0%, 100% {transform: translateY(0);}
+      50% {transform: translateY(-10px);}
+    }
+  </style>
+</head>
+<body>  
+  <div id="particles-js"></div>
+  <div class="container">
+    <header>
+      <h2>My Portfolio</h2>
+      <button class="toggle-btn" onclick="toggleMode()">Toggle Mode</button>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h1>Hey, I'm  <span style="color: var(--primary);">Kowshik Nivas</span> </h1>
+        <p>I enjoy exploring new skills and taking on creative challenges.</p>
+      </div>
+      <img src="ip.png" alt="Profile" />
+    </section>
+
+    <section class="about">
+      <h2>About Me</h2>
+      <p>
+        Hi, I'm someone who enjoys learning, improving my skills, and working on interesting projects. I'm a good team player and also comfortable working alone.
+        I always try to stay organized, meet deadlines, and give my best in everything I do.
+      </p>
+      <p>
+        I'm excited to grow in my career, take on new challenges, and be part of something meaningful. I'm open to learning from others and always ready to try new things.
+      </p>
+    </section>
+
+    <section class="services">
+      <div class="service-card">
+        <h3>🤝 Teamwork</h3>
+        <p>Work well with others and believe in cooperation and support.</p>
+      </div>
+      <div class="service-card">
+        <h3>📚 Self-Learning</h3>
+        <p>Always eager to explore new ideas and improve skills independently.</p>
+      </div>
+      <div class="service-card">
+        <h3>⏰ Time Management</h3>
+        <p>Handle tasks efficiently and meet deadlines on time.</p>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="stat">
+        <h2>3+</h2>
+        <p>Academic Projects</p>
+      </div>
+      <div class="stat">
+        <h2>100%</h2>
+        <p>Effort in Learning</p>
+      </div>
+      <div class="stat">
+        <h2>10+</h2>
+        <p>Skills Explored</p>
+      </div>
+      <div class="stat">
+        <h2>∞</h2>
+        <p>Curiosity</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>Connect with me:</p>
+      <div class="socials">
+        <a href="#">LinkedIn</a>
+        <a href="#">GitHub</a>
+        <a href="#">Twitter</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <script>
+    particlesJS("particles-js", {
+      "particles": {
+        "number": {
+          "value": 50
+        },
+        "color": {
+          "value": "#c711e0"
+        },
+        "shape": {
+          "type": "circle"
+        },
+        "opacity": {
+          "value": 0.5
+        },
+        "size": {
+          "value": 3
+        },
+        "line_linked": {
+          "enable": true,
+          "distance": 150,
+          "color": "#c711e0",
+          "opacity": 0.4,
+          "width": 1
+        },
+        "move": {
+          "enable": true,
+          "speed": 3
+        }
+      },
+      "interactivity": {
+        "events": {
+          "onhover": {
+            "enable": true,
+            "mode": "grab"
+          }
+        }
+      }
+    });
+
+    function toggleMode() {
+      document.body.classList.toggle("dark-mode");
+    }
+  </script>
+</body>
+</html>
+
+
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  display: flex:
+  justify-content: center:
+  align-items: center;
+  background: url;();
+  background-size: cover;
+}
+.box{
+  position: relative;
+  width: 200px;
+  height: 300px;
+  transform-style: preserve-3d;
+  animation: animated 20s linear infinite;
+}
+@keyframes animate{
+  0%{
+    transform: perspective(1000px) rotateY(0deg);
+  }
+  100%{
+    transform: perspective(1000px) rotateY(360deg);
+  }
+}
+.box span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: center;
+  transform-style: preserve-3d;
+  transform: rotateY(calc(var(--i)* 45deg)) translateZ(400px);
+  -webkit-box-reflect: below 0px linear-gradient(transparent,transparent, #0004);
+}
+.box span img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+<div class="box">
+  <span style="--i:1;"><img src="" alt=""></span>
+  <span style="--i:2;"><img src="" alt=""></span>
+  <span style="--i:3;"><img src="" alt=""></span>
+  <span style="--i:4;"><img src="" alt=""></span>
+  <span style="--i:5;"><img src="" alt=""></span>
+  <span style="--i:6;"><img src="" alt=""></span>
+  <span style="--i:7;"><img src="" alt=""></span>
+  <span style="--i:8;"><img src="" alt=""></span>
+</div>
+
+<section class="projects">
+  <h2>Projects</h2>
+  <div class="project-card">
+    <h3>Bike Rental System</h3>
+    <p>A category-wise bike rental system built using HTML, CSS, JavaScript, PHP, and SQL. Includes user login, admin dashboard, and booking features.</p>
+  </div>
+  <div class="project-card">
+    <h3>Home Decor Dropshipping Store</h3>
+    <p>A Shopify-style frontend prototype for a dropshipping business selling home decoration products. Focused on minimal UI and usability.</p>
+  </div>
+</section>
+<section class="skills">
+  <h2>Skills</h2>
+  <ul>
+    <li><strong>Frontend:</strong> HTML, CSS, JavaScript</li>
+    <li><strong>Backend:</strong> PHP, MySQL</li>
+    <li><strong>Tools:</strong> VS Code, GitHub, Figma (basic)</li>
+    <li><strong>Soft Skills:</strong> Communication, Problem Solving, Time Management</li>
+  </ul>
+</section>
+<section id="contact" class="contact">
+  <h2>Contact Me</h2>
+  <form action="#" method="POST">
+    <input type="text" name="name" placeholder="Your Name" required />
+    <input type="email" name="email" placeholder="Your Email" required />
+    <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+<section class="education">
+  <h2>Education</h2>
+  <div class="edu-item">
+    <h3>St. Joseph’s College (Autonomous), Tiruchirappalli</h3>
+    <p><strong>Bachelor's Degree in [Your Stream]</strong> – 2022–2025</p>
+    <p>Electives: Entrepreneurship Development, Data Science</p>
+  </div>
+</section>
+<section class="languages">
+  <h2>Languages</h2>
+  <ul>
+    <li>English – Fluent</li>
+    <li>Tamil – Native</li>
+    <!-- Add more if needed -->
+  </ul>
+</section>
+<div class="container">
+  <!-- Hero -->
+  <!-- About -->
+  <!-- Services -->
+  <!-- Stats -->
+  <!-- Skills -->
+  <!-- Projects -->
+  <!-- Education -->
+  <!-- Languages -->
+  <!-- Contact -->
+</div>
